@@ -1,0 +1,791 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=*,family=*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,pdftitle={An Exponential Tail for the Planar Cauchy Percolation Time},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\definecolor{glight}{rgb}{0.91,0.91,0.91}
+\definecolor{gmid}{rgb}{0.55,0.55,0.55}
+\definecolor{gdark}{rgb}{0.20,0.20,0.20}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Ee}{\mathbb{E}}
+
+\title{An Exponential Tail for the Planar Cauchy Percolation Time}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\usepackage{needspace}
+\usepackage{placeins}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the planar dynamic Boolean model whose centers start as a homogeneous Poisson point process of supercritical
+intensity $\lambda>\lambda_c$ and move according to independent isotropic planar Cauchy processes, let $T$ be the
+first time at which the origin belongs to an unbounded connected component of the union of open unit disks. Gracar,
+Jahnel, L\"uchtrath, and Vu (2026) established the sub-exponential upper bound $\Pp(T>t)\le \exp(-ct/f(t))$ for any
+diverging correction $f(t)\to\infty$ and remarked that the factor $f$ may be removable. We prove an exponential
+tail $\Pp(T>t)\le e^{-ct}$ for all $t\ge 0$ at every supercritical intensity $\lambda>\lambda_c$. The
+proof combines an exponential static reveal-radius tail derived from continuum sharpness with an adaptive
+Poisson-trajectory thinning schedule driven by the $O(k^{-2})$ planar Cauchy transition-density decay. The same bound holds for every deterministic moving target, and for isotropic
+$\alpha$-stable motion with $\alpha\le 1$.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 60K35; Secondary 60G55, 60G52, 82B43.\\
+\textbf{Keywords.} Dynamic Boolean model, continuum percolation, percolation time, planar Cauchy process, Poisson
+thinning, sharpness of the phase transition.
+
+{\setcounter{tocdepth}{1}\tableofcontents}
+
+\section{Introduction and main result}\label{sec:intro}
+
+For $x\in\RR^2$ and $r>0$, write \phantomsection\label{def:Dr}$D_r(x):=\{y\in\RR^2:|y-x|<r\}$ for the open Euclidean
+disk of radius $r$ centered at $x$ (where $|\cdot|$ denotes the Euclidean norm), and set $D_r:=D_r(0)$. Consider a
+homogeneous Poisson point process on $\RR^2$ of intensity \phantomsection\label{def:lam}$\lambda>0$, and let each point
+evolve independently by adding an isotropic planar Cauchy process started at $0$, whose increment over a time interval
+of length $t\ge 0$ has characteristic function $e^{-t|\xi|}$ ($\xi\in\RR^2$). At each time $t\ge 0$, let
+\phantomsection\label{def:Bt}$B_t\subset\RR^2$ be the union of the open unit disks $D_1(x)$ centered at the particle
+positions at time $t$. By standard continuum percolation theory~\cite{MR96}, the static occupied region $B_0$ exhibits
+a nontrivial critical intensity \phantomsection\label{def:lamc}$\lambda_c\in(0,\infty)$, defined as the infimum of all
+intensities $\lambda$ at which $B_0$ contains an unbounded connected component with positive probability.
+
+We study the \emph{percolation time} of the origin,
+\begin{equation}\label{eq:T_def}
+  T\ :=\ \inf\{t\ge 0 : 0\text{ belongs to an unbounded connected component of }B_t\},
+\end{equation}
+with the convention $\inf\varnothing=\infty$. On the standard Borel space of countably labelled c\`adl\`ag trajectories,
+joint evaluation at any fixed time is Borel, and belonging to an unbounded component of open unit disks at time $t$ is
+equivalent to the countable intersection over integers $m\ge 1$ of the existence of a finite chain of overlapping open
+unit disks from $0$ to a center of norm strictly exceeding $m$; hence $\{T<t_1\}$ is an analytic set for every real
+$t_1>0$ and $T$ is universally measurable in the completed probability space.
+
+Dynamic Boolean models go back to van den Berg, Meester, and White~\cite{BMW97}. For nodes moving by independent
+Brownian motions, Peres, Sinclair, Sousi, and Stauffer~\cite{PSSS11} proved that for every $d\ge 2$ and every
+supercritical intensity the percolation time satisfies $\Pp(T>t)\le\exp(-c\lambda t/\log^{3+6/d}t)$ for large $t$
+(Theorem~1.6 of the arXiv version).
+\phantomsection\label{def:alphad}Recently, Gracar, Jahnel, L\"uchtrath, and Vu~\cite{GJLV26} studied detection, coverage, and percolation times in
+dynamic Boolean models driven by isotropic $\alpha$-stable L\'evy processes ($\alpha\in(0,2)$, $d\ge 2$) with random
+radii. For the percolation time at any supercritical intensity $\lambda>\lambda_c$, they proved
+$\Pp(T>t)\le\exp(-ct/f(t))$ for every slowly diverging function $f(t)=\omega(1)$~\cite[Theorem~2.5]{GJLV26}, and
+explicitly noted in~\cite[\S2.4]{GJLV26} that the correction $f$ in the tail estimate of the percolation time
+\emph{``may be removable, but only with the help of new proof ideas.''}
+The same bound holds for Brownian motion ($\alpha=2$)~\cite[Remark~2.6]{GJLV26}, which improves the logarithmic
+correction of~\cite{PSSS11}.
+
+Our main theorem removes the factor $f$ in the planar unit-disk Cauchy model ($\alpha=1$, $d=2$). As
+in~\cite{PSSS11,GJLV26}, the proof restarts from a thinned copy of the particle system at integer times; the new point
+is that only trajectories which entered an already inspected disk are discarded.
+
+\begin{theorem}[Exponential tail for planar Cauchy percolation time]\label{thm:main}
+For every supercritical intensity $\lambda>\lambda_c$, there exists a constant $c>0$ (depending only on
+$\lambda$) such that
+\begin{equation}\label{eq:main_tail}
+  \Pp(T>t)\ \le\ e^{-ct}\qquad\text{for every real }t\ge 0.
+\end{equation}
+\end{theorem}
+
+In words, the chance that the origin has not yet joined an unbounded cluster by time $t$ decays exponentially
+in $t$. \Cref{rem:extensions} gives the same bound for moving targets and for $\alpha\le1$.
+
+The mechanism behind \cref{thm:main} is the interplay of planar geometry and the $1/(2\pi k^2)$ supremum
+decay of the two-dimensional Cauchy transition density. Fix an auxiliary supercritical intensity
+\phantomsection\label{def:rho}$\rho\in(\lambda_c,\lambda)$ and an admissible density-loss budget
+\phantomsection\label{def:delta}$\delta:=1-\rho/\lambda\in(0,1)$. At integer times we test whether the origin
+percolates using only a freshly thinned Poisson sub-configuration of intensity $\rho$ built from trajectories that
+avoided all previously inspected reveal disks. Each failed static trial exposes a random finite \emph{reveal radius}
+$R\ge 2$ whose tail decays exponentially (\cref{lem:static}), and imposes a future visit-density penalty bounded by
+$g_R(k)=\min\{1,R^2/(2k^2)\}$ at lag $k\ge 1$. Because $\sum_{k=1}^\infty g_r(k)\le \frac{3}{2}r\le 2r$ is
+\emph{linear} in $r$ (for planar Brownian motion, by contrast, the corresponding sum diverges
+logarithmically), the total number of skipped integer times before the first success is bounded linearly by
+$(2/\delta)\sum_{i=1}^K R_i$, which gives a bound on an exponential moment and an independent
+supermartingale tail bound. \Cref{fig:geom_schedule} illustrates both the geometric reveal radius and the adaptive
+load-threshold schedule.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  % Panel (a): Local reveal radius R and Jordan outer boundary Gamma
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south west,font=\small\bfseries] at (-2.35,2.52) {(a) Reveal radius $R$ and outer curve $\Gamma$};
+    % Outer circle dD_R (radius 2.25) and inner reveal circle dD_{R-1} (radius 1.78)
+    \draw[line width=0.65pt] (0,0) circle (2.25);
+    \draw[line width=0.75pt,dashed] (0,0) circle (1.69);
+    % Three overlapping unit disks forming bounded origin component C (scaled radius 0.56)
+    % Centers at (0,0), (0.68,0.12), (-0.42,-0.32) -> max |c|+0.56 = 0.69+0.56 = 1.25 < 1.69
+    \begin{scope}
+      \fill[glight] (0,0) circle (0.56) (0.68,0.12) circle (0.56) (-0.42,-0.32) circle (0.56);
+    \end{scope}
+    % Draw component circles lightly and highlight outer boundary Gamma via thick outlines
+    \draw[line width=0.85pt] (0,0) circle (0.56);
+    \draw[line width=0.85pt] (0.68,0.12) circle (0.56);
+    \draw[line width=0.85pt] (-0.42,-0.32) circle (0.56);
+    % Fill interior again lightly so internal arcs look fainter
+    \fill[glight,opacity=0.65] (0,0) circle (0.54) (0.68,0.12) circle (0.54) (-0.42,-0.32) circle (0.54);
+    % Origin & centers
+    \fill (0,0) circle (1.6pt);
+    \node[above left=-1pt,font=\scriptsize] at (0.02,0.02) {$0$};
+    \fill (0.68,0.12) circle (1.3pt);
+    \fill (-0.42,-0.32) circle (1.3pt);
+    % External center outside D_R (cannot touch D_{R-1})
+    \fill (2.50,0.90) circle (1.5pt);
+    \draw[line width=0.5pt,dotted] (2.50,0.90) circle (0.56);
+    \node[anchor=west,font=\scriptsize] at (2.54,0.96) {outside $D_R$};
+    % Radial extremum x_* on right disk: center (0.68,0.12), direction (0.68,0.12)/0.6905=(0.985,0.174)
+    % x_* = (1.232, 0.217); opposite ray point y_* near (-0.88, -0.155)
+    \fill (1.232,0.217) circle (1.8pt);
+    \draw[thin,->,>=Stealth] (0,0) -- (1.232,0.217);
+    \node[above right=-2pt,font=\scriptsize] at (1.22,0.22) {$x_*$};
+    \fill (-0.96,-0.17) circle (1.6pt);
+    \draw[thin,dashed] (0,0) -- (-0.96,-0.17);
+    \node[left,font=\scriptsize] at (-0.98,-0.17) {$y_*$};
+    % Outer boundary label Gamma
+    \draw[thin] (0.55,0.66) -- (0.95,1.18) node[anchor=south west,font=\scriptsize] {$\Gamma \subset V_b$};
+    % Circle labels
+    \node[font=\scriptsize,fill=white,inner sep=1pt] at (-1.22,1.35) {$\partial D_{R-1}$};
+    \node[font=\scriptsize,fill=white,inner sep=1pt] at (-1.58,1.76) {$\partial D_R$};
+  \end{scope}
+
+  % Panel (b): Adaptive schedule L(n) for failure word (r_1, r_2) = (2, 3), delta = 1/2
+  % Exact values:
+  % n=0: L=0 (trial s_1=0, fail r_1=2)
+  % n=1: L=1.000 > 0.5 (SKIP)
+  % n=2: L=0.500 = 0.5 (trial s_2=2, exact equality!, fail r_2=3)
+  % n=3: L=11/9=1.222 > 0.5 (SKIP)
+  % n=4: L=9/8=1.125 > 0.5 (SKIP)
+  % n=5: L=0.580 > 0.5 (SKIP)
+  % n=6: L=97/288=0.337 <= 0.5 (trial S=6, SUCCESS!)
+  \begin{scope}[shift={(4.95,-1.85)}]
+    \node[anchor=south west,font=\small\bfseries] at (-0.35,4.37) {(b) Adaptive schedule ($r=(2,3)$, $\delta=\tfrac{1}{2}$)};
+    % Axes: n in [0, 6.8] -> px = 0.85*n; L in [0, 1.4] -> py = 2.7*L
+    \draw[->,>=Stealth,line width=0.55pt] (0,0) -- (6.05,0) node[right] {$n$};
+    \draw[->,>=Stealth,line width=0.55pt] (0,0) -- (0,3.95) node[above] {$L(n)$};
+    % Y ticks: 0.5 -> 1.35, 1.0 -> 2.70
+    \draw (0,1.35) -- (-0.08,1.35) node[left,font=\scriptsize] {$\tfrac{1}{2}$};
+    \draw (0,2.70) -- (-0.08,2.70) node[left,font=\scriptsize] {$1$};
+    % Threshold dashed line delta = 1/2
+    \draw[line width=0.8pt,dashed] (0,1.35) -- (5.85,1.35) node[above left,font=\scriptsize] {$\delta=\tfrac{1}{2}$};
+    % X ticks n = 0..6
+    \foreach \n in {0,1,2,3,4,5,6} {
+      \draw (0.85*\n,0) -- (0.85*\n,-0.08) node[below,font=\scriptsize] {\n};
+    }
+    % Bars/stems for skipped times (n=1,3,4,5: hollow circles) and trial times (n=0,2,6: solid circles)
+    % n=0: trial s_1=0, L=0
+    \fill (0,0) circle (2.3pt);
+    \node[above right=1pt,font=\scriptsize] at (0.04,0.06) {$s_1$};
+    % n=1: skip, L=1.000 -> y=2.70
+    \draw[line width=0.85pt,gmid] (0.85,0) -- (0.85,2.70);
+    \fill[white] (0.85,2.70) circle (2.3pt); \draw[line width=0.85pt] (0.85,2.70) circle (2.3pt);
+    % n=2: trial s_2=2, L=0.500 -> y=1.35 (exact threshold!)
+    \draw[line width=1.1pt] (1.70,0) -- (1.70,1.35);
+    \fill (1.70,1.35) circle (2.4pt);
+    \node[above right=1pt,font=\scriptsize] at (1.72,1.38) {$s_2$};
+    % n=3: skip, L=1.222 -> y=3.30
+    \draw[line width=0.85pt,gmid] (2.55,0) -- (2.55,3.30);
+    \fill[white] (2.55,3.30) circle (2.3pt); \draw[line width=0.85pt] (2.55,3.30) circle (2.3pt);
+    % n=4: skip, L=1.125 -> y=3.04
+    \draw[line width=0.85pt,gmid] (3.40,0) -- (3.40,3.04);
+    \fill[white] (3.40,3.04) circle (2.3pt); \draw[line width=0.85pt] (3.40,3.04) circle (2.3pt);
+    % n=5: skip, L=0.580 -> y=1.566
+    \draw[line width=0.85pt,gmid] (4.25,0) -- (4.25,1.566);
+    \fill[white] (4.25,1.566) circle (2.3pt); \draw[line width=0.85pt] (4.25,1.566) circle (2.3pt);
+    % n=6: trial S=6, L=97/288=0.337 -> y=0.909 (SUCCESS)
+    \draw[line width=1.1pt] (5.10,0) -- (5.10,0.909);
+    \fill (5.10,0.909) circle (2.5pt);
+    \node[above,font=\scriptsize] at (5.10,0.98) {$S=6$};
+
+    % Legend cleanly at top right (above n=4..6 where no bars reach y=3.5..3.9)
+    \fill (3.65,3.72) circle (2.1pt);
+    \node[right,font=\scriptsize] at (3.76,3.72) {trial ($L\le\delta$)};
+    \fill[white] (3.65,3.32) circle (2.1pt); \draw[line width=0.8pt] (3.65,3.32) circle (2.1pt);
+    \node[right,font=\scriptsize] at (3.76,3.32) {skip ($L>\delta$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a)~Bounded origin component $C=C_R$ of open unit disks revealed inside $D_R$ when $C_R$ misses
+$\partial D_{R-1}$: disks centered outside $D_R$ cannot reach $D_{R-1}$, and the outer Jordan curve $\Gamma$ lies in
+the shrunk vacant set $V_b$ with diameter at least $M=|x_*|$ (\cref{lem:static}). (b)~Exact adaptive load schedule
+$L(n)=\sum_{s_i<n}g_{R_i}(n-s_i)$ for failure radii $(r_1,r_2)=(2,3)$ at threshold $\delta=1/2$: trial $s_2=2$ is
+admitted at exact equality $L(2)=1/2$, times $\mathcal{J}=\{1,3,4,5\}$ are skipped, and trial $S=6$ succeeds with
+$L(6)=97/288<1/2$.}
+\label{fig:geom_schedule}
+\end{figure}
+
+\subsection{Outline}\label{sec:outline}
+
+\Cref{sec:static} defines the finite reveal radius $R$ and proves its exponential tail in the static supercritical
+Boolean model (\cref{lem:static}). \Cref{sec:thinning} constructs the marked Cauchy trajectory process, proves the
+linear total-charge bound, specifies the adaptive trial schedule and conditional thinning rule, and establishes the
+exact disjoint-word product law (\cref{prop:word_law}). \Cref{sec:proof} proves \cref{thm:main}, records an
+independent supermartingale proof (\cref{rem:supermartingale}), and discusses sharp boundary cases and the contrast
+with planar Brownian motion (\cref{rem:boundaries}). \Cref{sec:checks} summarizes the deterministic verification suite,
+and \cref{sec:open} lists open problems.
+
+\section{Finite reveal criterion and static exponential tail}\label{sec:static}
+
+Fix an auxiliary supercritical intensity $\rho\in(\lambda_c,\lambda)$. Given any locally finite configuration of
+centers in $\RR^2$, let \phantomsection\label{def:CCr}$C$ be the connected component containing the origin $0$ in the
+union of the open unit disks centered at those points (with $C:=\varnothing$ if $0$ is uncovered). For each integer
+$r\ge 2$, let $C_r$ be the corresponding open origin component formed using only centers lying in the open disk $D_r$.
+Define the integer-valued \emph{reveal radius}
+\begin{equation}\label{eq:R_def}
+  R\ :=\ \inf\{r\in\NN : r\ge 2,\ C_r\cap\partial D_{r-1}=\varnothing\},
+\end{equation}
+where \phantomsection\label{def:NN}$\NN=\{1,2,\dots\}$ and $\inf\varnothing=\infty$.
+
+Notice two immediate deterministic properties of $R$:
+\begin{enumerate}
+\item \emph{Locality.} For every integer $r\ge 2$, the event $\{R=r\}$ is determined solely by the centers inside $D_r$,
+since all earlier tests at radii $2,\dots,r-1$ depend only on subsets of $D_r$.
+\item \emph{Exactness.} Whenever $C_r\cap\partial D_{r-1}=\varnothing$, the connected set $C_r$ is either empty or
+entirely contained in $D_{r-1}$. Because every open unit disk whose center lies at distance at least $r$ from the
+origin is disjoint from $D_{r-1}$ (including centers on $\partial D_r$), no outside disk can intersect $C_r$; hence
+$C=C_r$ and $C$ is bounded. Conversely, if $C$ is bounded, put \phantomsection\label{def:Mrad}$M:=\sup\{|x|:x\in C\}$
+(with $M:=0$ when $C=\varnothing$). Choosing $r=\lfloor M\rfloor+2\ge 2$ satisfies $r-1>M$, so every disk of $C$ has
+center inside $D_{r-1}\subset D_r$ and misses $\partial D_{r-1}$; thus $R\le\lfloor M\rfloor+2$. In particular,
+$R=\infty$ if and only if $C$ is unbounded.
+\end{enumerate}
+
+\begin{lemma}[Static supercritical reveal-radius tail]\label{lem:static}
+For a homogeneous Poisson point process of centers on $\RR^2$ of intensity $\rho>\lambda_c$, the percolation
+probability \phantomsection\label{def:theta}$\theta:=\Pp_\rho(R=\infty)$ is strictly positive, and there exist
+constants \phantomsection\label{def:Aa}$A,a>0$ (depending only on $\rho$) such that
+\begin{equation}\label{eq:static_tail}
+  \Pp_\rho(r\le R<\infty)\ \le\ A e^{-ar}\qquad\text{for all integers }r\ge 2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the definition of $\lambda_c$ and monotonicity under Poisson superposition, the occupied union contains an unbounded
+connected component with positive probability at intensity $\rho$. Every nonempty open component contains a point of
+$\QQ^2$. Countability of $\QQ^2$ and translation invariance of the Poisson process therefore yield $\theta>0$ (and
+$\theta<1$ since $0$ is uncovered with probability $e^{-\rho\pi}>0$).
+
+Choose a shrunk radius \phantomsection\label{def:b_rad}$b\in(\sqrt{\lambda_c/\rho},1)$, so $\rho b^2>\lambda_c$, and
+let \phantomsection\label{def:Vb}$V_b\subset\RR^2$ denote the complement of the union of the closed disks of radius $b$
+centered at the Poisson points. Rescaling space by $1/b$ transforms the closed radius-$b$ model at intensity $\rho$
+into a closed unit-disk model at intensity $\rho b^2>\lambda_c$, scaling distances by $1/b$. By the factorial moment
+formula on bounded windows and a countable exhaustion of $\RR^2$, almost surely no two Poisson centers are at Euclidean
+distance exactly $2/b$ (or $2$ after rescaling). On this full-measure event, the open and closed unit-disk unions share
+the same intersection graph; by local finiteness, any union of closed disks over a family of graph components is
+relatively closed, so distinct graph components cannot merge by accumulation and the open and closed unit-disk models
+share the same critical intensity $\lambda_c$. Since deterministic radii satisfy the moment condition (1.8) of
+Ahlberg, Tassion, and Teixeira~\cite{ATT18}, their continuum sharpness theorem~\cite[Theorem~1.2(ii), (1.11), and~\S2]{ATT18}
+supplies constants \phantomsection\label{def:Abab}$A_b,a_b>0$ such that for every deterministic point $z\in\RR^2$ and
+every $r_0\ge 1$,
+\begin{equation}\label{eq:vacant_arm}
+  \Pp_\rho\bigl(\text{there is a continuous path in }V_b\text{ from }z\text{ to }\partial D_{r_0}(z)\bigr)
+  \ \le\ A_b e^{-a_b r_0}.
+\end{equation}
+
+(The arm events in~\cite{ATT18} are stated for squares; a path from $z$ to $\partial D_{r_0}(z)$ leaves the
+square of half-side $r_0/\sqrt2$ centered at $z$, so only the constants change.)
+
+Now consider the event that $C$ is nonempty and bounded. Every center of a disk in $C$ lies in $C$ itself, so $C$ is a
+union of finitely many open unit disks by local finiteness. By the factorial moment formula on bounded windows, almost
+surely no two unit-disk boundary circles are tangent and no three distinct unit-disk boundary circles share a common
+point (for any two distinct centers and either of their at most two circle intersections, the third center would lie on
+a circle of Lebesgue measure zero). Hence the boundary of the closure $\overline{C}$ consists of finitely many disjoint
+embedded simple closed curves formed from exposed circular arcs (at every boundary crossing of two circles, the
+complement is locally a single sector meeting exactly two exposed arcs). By the Jordan curve theorem, each boundary
+curve adjacent to the unbounded connected component of $\RR^2\setminus\overline{C}$ encloses occupied points of $C$ in
+its bounded interior. Two such curves cannot be nested (the inner one would be separated from the unbounded complement
+by the outer one) and cannot have disjoint interiors (connectedness of the open set $C$ would be violated). Thus there
+is a unique outer simple closed curve \phantomsection\label{def:Gamma}$\Gamma\subset\partial\overline{C}$ separating
+$C$ from the unbounded complement. Every point of $\Gamma$ lies outside the entire open unit-disk union (if an open
+unit disk contained a point of $\partial\overline{C}$, it would intersect $C$ and belong to $C$), so every center in
+the configuration lies at distance at least $1$ from $\Gamma$. In particular, $\Gamma\subset V_b$.
+
+Since $\overline{C}$ is compact and $\Gamma$ bounds the unbounded complement, there exists a point
+\phantomsection\label{def:xstar}$x_*\in\Gamma$ with $|x_*|=M$ (the outward radial ray beyond $x_*$ lies in the
+unbounded complement). Because $0\in C$ lies in the interior of $\Gamma$, the opposite radial ray from $0$ through
+$-x_*$ hits $\overline{C}$ at a last point $y_*\in\Gamma$, giving $|x_*-y_*|\ge |x_*|=M$. Set the lattice spacing
+\phantomsection\label{def:hlat}$h:=(1-b)/2>0$ and choose a lattice point $z\in h\ZZ^2$ nearest to $x_*$, so
+$|z-x_*|\le h/\sqrt{2}<h$. Every point on the straight segment from $z$ to $x_*$ has distance strictly greater than
+$1-h=(1+b)/2>b$ from every Poisson center, so this segment lies in $V_b$. Concatenating it with $\Gamma\subset V_b$
+produces a continuous path in $V_b$ from $z$ to $y_*$. Put \phantomsection\label{def:mfloor}$m:=\lfloor M\rfloor$.
+Whenever $r\ge 4$ and $r\le R<\infty$, we have $m\ge R-2\ge r-2\ge 2$, $|z|<M+h<m+2$, and
+$|z-y_*|\ge M-|z-x_*|>m-1\ge 1$, so by the intermediate value theorem the continuous path in $V_b$ from $z$ to $y_*$
+reaches $\partial D_{m-1}(z)$. The number of lattice points $z\in h\ZZ^2$ with $|z|<m+2$ is at most
+$(2\lfloor(m+2)/h\rfloor+1)^2\le A'(m+2)^2$ for a constant \phantomsection\label{def:Aprime}$A'>0$ depending only on $b$.
+Applying \eqref{eq:vacant_arm} and the union bound over $m\ge r-2$ and $z\in h\ZZ^2\cap D_{m+2}$ yields, for all
+$r\ge 4$,
+\[
+  \Pp_\rho(r\le R<\infty)\ \le\ \sum_{m=r-2}^{\infty} A' A_b (m+2)^2 e^{-a_b(m-1)}.
+\]
+Bounding $(m+2)^2$ by a constant multiple of $e^{a_b m/2}$ gives an exponentially decaying bound $A e^{-ar}$ for
+$r\ge 4$; enlarging $A$ covers $r=2,3$ and completes the proof.
+\end{proof}
+
+\section{Cauchy charge summability and conditional trajectory thinning}\label{sec:thinning}
+
+To decouple consecutive static percolation trials at integer times, represent the integer-time particle system by a
+marked Poisson random measure (its trajectories are the original particles read at integer times)
+\phantomsection\label{def:Pmeas}$\mathcal{P}$ on trajectory--mark pairs $(w,u)$, where
+$w=(w_n)_{n\in\NN_0}$ is a trajectory in $(\RR^2)^{\NN_0}$ (\phantomsection\label{def:NN0}$\NN_0:=\{0,1,2,\dots\}$) and
+$u\in[0,1]$ is an independent uniform mark. Its intensity measure is $\lambda\,\nu(dw)\,du$, where
+\phantomsection\label{def:nu}$\nu$ is the measure on $(\RR^2)^{\NN_0}$ obtained by integrating the law of an isotropic
+planar Cauchy random walk (with increment characteristic function $e^{-k|\xi|}$ over lag $k\ge 1$) against Lebesgue
+measure for the initial position $w_0\in\RR^2$. By translation invariance of Lebesgue measure, the time-$n$ marginal of
+$\nu$ is Lebesgue measure on $\RR^2$ for every $n\in\NN_0$.
+
+For any integers $0\le s<n$ with lag $k:=n-s\ge 1$, the joint marginal of $(w_s,w_n)$ under $\nu$ has density
+\phantomsection\label{def:pk}$p_k(y-x)\,dx\,dy$, where $p_k$ is the planar Cauchy transition density at time $k$.
+Fourier inversion and polar integration yield the uniform supremum bound
+\begin{equation}\label{eq:pk_sup}
+  \|p_k\|_\infty\ \le\ \frac{1}{(2\pi)^2}\int_{\RR^2}e^{-k|\xi|}\,d\xi
+  \ =\ \frac{1}{2\pi}\int_0^\infty \tau e^{-k\tau}\,d\tau
+  \ =\ \frac{1}{2\pi k^2}\qquad(k\ge 1)
+\end{equation}
+(indeed $p_k(z)=\frac{k}{2\pi(k^2+|z|^2)^{3/2}}$ attains equality at $z=0$). Consequently, the time-$n$ marginal density
+of the $\nu$-mass of trajectories that visited $D_r$ at time $s<n$ is bounded at every $y\in\RR^2$ by both $1$ (the
+full time-$n$ marginal density) and $\int_{D_r}p_k(y-x)\,dx\le \pi r^2\cdot\frac{1}{2\pi k^2}=\frac{r^2}{2k^2}$.
+Define the one-disk loss bound
+\begin{equation}\label{eq:grk}
+  g_r(k)\ :=\ \min\!\left\{1,\,\frac{r^2}{2k^2}\right\}\qquad(r\ge 2,\ k\ge 1).
+\end{equation}
+The total future load imposed by inspecting a disk of radius $r$ is summable and grows only linearly in $r$:
+for every integer $r\ge 2$,
+\begin{equation}\label{eq:charge}
+  \sum_{k=1}^{\infty} g_r(k)
+  \ \le\ r + \frac{r^2}{2}\sum_{k=r+1}^{\infty}\frac{1}{k^2}
+  \ \le\ r + \frac{r^2}{2}\int_r^{\infty}\frac{d\tau}{\tau^2}
+  \ =\ \frac{3}{2}r\ <\ 2r.
+\end{equation}
+
+Recall the admissible density-loss budget $\delta=1-\rho/\lambda\in(0,1)$. We define an adaptive sequence of integer
+trial times inductively. The first trial takes place at time $s_1:=0$. After $j\ge 1$ failed trials at integer times
+$0=s_1<\dots<s_j$ with finite reveal radii $r_1,\dots,r_j\ge 2$, define the \emph{cumulative load} at each integer
+$n>s_j$ by
+\begin{equation}\label{eq:load}
+  L(n)\ :=\ \sum_{i=1}^{j} g_{r_i}(n-s_i),
+\end{equation}
+and schedule the next trial time $s_{j+1}$ as the smallest integer $n>s_j$ satisfying $L(n)\le\delta$ (note that
+equality $L(n)=\delta$ is admitted). Because the finite sum $L(n)$ tends to $0$ as $n\to\infty$, $s_{j+1}$ is always
+finite. Any integer time $n\in(s_j,s_{j+1})$ where $L(n)>\delta$ is called a \emph{skipped time}.
+
+For any fixed finite failure word \phantomsection\label{def:word}$(r_1,\dots,r_j)\in\{2,3,\dots\}^j$ ($j\ge 0$), the
+deterministic recursion \eqref{eq:load} uniquely determines the trial times $0=s_1<\dots<s_j<s_{j+1}$ and the
+corresponding failure record \phantomsection\label{def:record}$H:=((s_i,r_i))_{1\le i\le j}$ (with $H=\varnothing$ and
+$s_1=0$ when $j=0$). Define the excluded trajectory set
+\begin{equation}\label{eq:UH}
+  U_H\ :=\ \bigl\{w\in(\RR^2)^{\NN_0} : w_{s_i}\in D_{r_i}\text{ for some }1\le i\le j\bigr\}
+\end{equation}
+(empty for $j=0$), and let \phantomsection\label{def:aH}$a_H(n,x)$ denote the density of the time-$n$ marginal of $\nu$
+restricted to the complement $U_H^c$ at the next scheduled trial time $n=s_{j+1}$. By the union bound on intensity
+measures and \eqref{eq:load},
+\begin{equation}\label{eq:aH_bounds}
+  \frac{\rho}{\lambda}\ =\ 1-\delta\ \le\ 1-\sum_{i=1}^{j} g_{r_i}(n-s_i)\ \le\ a_H(n,x)\ \le\ 1
+  \qquad\text{for Lebesgue-a.e.\ }x\in\RR^2.
+\end{equation}
+Choosing a Borel version of $a_H(n,\cdot)$ taking values in $[\rho/\lambda,1]$ everywhere, the acceptance threshold
+$\rho/(\lambda a_H(n,x))$ lies in $[0,1]$ everywhere. At trial $j+1$ (time $n=s_{j+1}$), we inspect only trajectories
+$(w,u)\in\mathcal{P}$ with $w\notin U_H$, retaining the spatial center $w_n=x$ if and only if
+\begin{equation}\label{eq:thin_rule}
+  u\ \le\ \frac{\rho}{\lambda\,a_H(n,x)}.
+\end{equation}
+We then run the static reveal test \eqref{eq:R_def} on the retained configuration of centers at time $n$: if the reveal
+radius equals $\infty$, we declare \emph{success} (since retained centers are a subset of all particle positions at
+time $n$, the origin belongs to an unbounded component of $B_n$); otherwise the reveal radius $R_{j+1}\in\{2,3,\dots\}$
+is finite, and we append $(n,R_{j+1})$ to the record and proceed to trial $j+2$.
+
+\begin{proposition}[Exact disjoint-word product law]\label{prop:word_law}
+For every integer $j\ge 0$ and every finite word $(r_1,\dots,r_j)\in\{2,3,\dots\}^j$ of reveal radii, let
+\phantomsection\label{def:KRi}$K$ be the number of failed trials before the first success and let $R_i$ denote the
+reveal radius of the $i$-th failed trial ($1\le i\le K$). Then
+\begin{align}
+  \Pp\bigl(K\ge j,\ R_1=r_1,\dots,R_j=r_j\bigr)
+  &\ =\ \prod_{i=1}^{j}\Pp_\rho(R=r_i), \label{eq:word_prefix}\\
+  \Pp\bigl(K=j,\ R_1=r_1,\dots,R_j=r_j\bigr)
+  &\ =\ \theta\prod_{i=1}^{j}\Pp_\rho(R=r_i), \label{eq:word_exact}
+\end{align}
+where empty products equal $1$.
+\end{proposition}
+
+\begin{proof}
+Fix a word $(r_1,\dots,r_j)$ and compute its deterministic trial times $0=s_1<\dots<s_j<s_{j+1}$ and prefix records
+\phantomsection\label{def:Hi}$H_i:=((s_\ell,r_\ell))_{1\le \ell\le i-1}$ ($1\le i\le j+1$, with $H_1=\varnothing$). In the marked trajectory space
+$(\RR^2)^{\NN_0}\times[0,1]$, define the deterministic sets
+\phantomsection\label{def:AiEi}
+\[
+  A_i\ :=\ \bigl\{(w,u) : w_{s_i}\in D_{r_i}\bigr\}\quad(1\le i\le j),\qquad
+  E_i\ :=\ A_i\setminus\bigcup_{\ell<i}A_\ell\quad(1\le i\le j),\]
+\[
+  E_{j+1}\ :=\ \Bigl(\bigcup_{i=1}^{j}A_i\Bigr)^c.
+\]
+The $j+1$ sets $E_1,\dots,E_{j+1}$ are deterministic and pairwise disjoint, so the restrictions
+$\mathcal{P}|_{E_1},\dots,\mathcal{P}|_{E_{j+1}}$ of the Poisson random measure $\mathcal{P}$ are mutually
+independent.
+
+For each $i\in\{1,\dots,j\}$, notice that $(w,u)\in E_i$ holds precisely when $w\notin U_{H_i}$ and $w_{s_i}\in D_{r_i}$.
+Applying the deterministic thinning rule \eqref{eq:thin_rule} associated with the prefix record $H_i$ to
+$\mathcal{P}|_{E_i}$ and projecting onto the time-$s_i$ coordinate $w_{s_i}\in D_{r_i}$ produces, by the Poisson
+restriction and mapping theorems, a Poisson point process on $D_{r_i}$ with intensity
+\[
+  \lambda\,a_{H_i}(s_i,x)\cdot\frac{\rho}{\lambda\,a_{H_i}(s_i,x)}\,dx\ =\ \rho\,dx
+  \qquad(x\in D_{r_i}).
+\]
+Similarly, applying the thinning rule for $H_{j+1}$ to $\mathcal{P}|_{E_{j+1}}$ and projecting onto $w_{s_{j+1}}$
+produces a homogeneous Poisson point process of intensity $\rho\,dx$ on the entire plane $\RR^2$.
+
+By induction on $i=1,\dots,j$ using the locality of \eqref{eq:R_def} (the event $\{R=r_i\}$ depends only on retained
+centers inside $D_{r_i}$), the adaptive algorithm produces the exact prefix of failures $(R_1,\dots,R_j)=(r_1,\dots,r_j)$
+if and only if each of the $j$ independent projected configurations on $D_{r_i}$ satisfies the local reveal event
+$\{R=r_i\}$. On that event, trial $j+1$ succeeds if and only if the independent projected configuration from
+$\mathcal{P}|_{E_{j+1}}$ satisfies $\{R=\infty\}$. Mutual independence of $\mathcal{P}|_{E_1},\dots,\mathcal{P}|_{E_{j+1}}$
+directly yields \eqref{eq:word_prefix} and \eqref{eq:word_exact}.
+\end{proof}
+
+\section{Proof of the exponential tail and structural comparisons}\label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let \phantomsection\label{def:SJ}$S:=s_{K+1}$ denote the integer time of the first successful trial, and let
+$\mathcal{J}\subset\{0,1,\dots,S-1\}$ denote the set of skipped integer times prior to $S$. Summing
+\eqref{eq:word_prefix} over all finite words $(r_1,\dots,r_j)\in\{2,3,\dots\}^j$ yields
+\[
+  \Pp(K\ge j)\ =\ (1-\theta)^j\qquad(j\ge 0).
+\]
+Since $\theta>0$ by \cref{lem:static}, $K<\infty$ almost surely, and therefore $S<\infty$ almost surely (as every
+finite record schedules a finite next trial time).
+
+We now bound $S$ deterministically in terms of the realized failure radii $R_1,\dots,R_K$. At every skipped time
+$n\in\mathcal{J}$, the cumulative load exceeds $\delta$: letting $j(n)\in\{1,\dots,K\}$ be the number of failed trials
+strictly preceding time $n$, we have $\delta < \sum_{i=1}^{j(n)} g_{R_i}(n-s_i)$. Summing over all $n\in\mathcal{J}$
+and reversing the order of summation gives
+\[
+  \delta\,|\mathcal{J}|
+  \ \le\ \sum_{n\in\mathcal{J}}\sum_{\substack{1\le i\le K\\ s_i<n}} g_{R_i}(n-s_i)
+  \ \le\ \sum_{i=1}^{K}\sum_{k=1}^{\infty} g_{R_i}(k)
+  \ \le\ \frac{3}{2}\sum_{i=1}^{K} R_i
+  \ \le\ 2\sum_{i=1}^{K} R_i,
+\]
+where the second inequality uses nonnegativity of $g_r(k)$ and the fact that each positive lag $k=n-s_i$ occurs at most
+once for a given failure $i$, and the third inequality is \eqref{eq:charge}. Since the $S$ integer times
+$\{0,1,\dots,S-1\}$ partition cleanly into the $K$ failed trial times and the $|\mathcal{J}|$ skipped times, and since
+success at integer time $S$ implies that the origin belongs to an unbounded component of $B_S$ (so $T\le S$ on every
+sample path), we obtain the deterministic pathwise inequality
+\begin{equation}\label{eq:spent}
+  T\ \le\ S\ =\ K + |\mathcal{J}|\ \le\ \sum_{i=1}^{K}\left(1 + \frac{2R_i}{\delta}\right)
+\end{equation}
+(with the sharper factor $3/(2\delta)$ also valid, and $0\le 0$ when $K=0$).
+
+For $\beta\ge 0$, define the exponentially weighted finite-failure generating function
+\begin{equation}\label{eq:mbeta}
+  m(\beta)\ :=\ \sum_{r=2}^{\infty} e^{\beta(1+2r/\delta)}\,\Pp_\rho(R=r).
+\end{equation}
+By \cref{lem:static}, $\Pp_\rho(R=r)\le A e^{-ar}$ for all $r\ge 2$. Fix $\beta_*\in(0,a\delta/2)$. For all
+$\beta\in[0,\beta_*]$, the $r$-th summand of \eqref{eq:mbeta} is dominated by
+$A e^{\beta_*}\exp\!\bigl(-(a-2\beta_*/\delta)r\bigr)$, which is summable over $r\ge 2$. By dominated convergence,
+$m(\beta)$ is continuous on $[0,\beta_*]$ with $m(0)=\Pp_\rho(R<\infty)=1-\theta<1$. Choose $\beta\in(0,\beta_*]$
+small enough that $m(\beta)<1$.
+
+Using \eqref{eq:spent} and summing \eqref{eq:word_exact} over all $j\ge 0$ and all finite words
+$(r_1,\dots,r_j)\in\{2,3,\dots\}^j$ yields, by Tonelli's theorem,
+\begin{align*}
+  \Ee\bigl[e^{\beta S}\bigr]
+  &\ \le\ \sum_{j=0}^{\infty}\sum_{r_1,\dots,r_j\ge 2}
+    \exp\!\left(\beta\sum_{i=1}^{j}\left(1+\frac{2r_i}{\delta}\right)\right)
+    \Pp(K=j,\ R_1=r_1,\dots,R_j=r_j)\\
+  &\ =\ \sum_{j=0}^{\infty}\theta\left(\sum_{r=2}^{\infty} e^{\beta(1+2r/\delta)}\Pp_\rho(R=r)\right)^j
+  \ =\ \sum_{j=0}^{\infty}\theta\,m(\beta)^j
+  \ =\ \frac{\theta}{1-m(\beta)}\ <\ \infty.
+\end{align*}
+Since $T\le S$ everywhere, Markov's inequality yields
+\begin{equation}\label{eq:markov_bound}
+  \Pp(T>t)\ \le\ \Pp(S>t)\ \le\ \frac{\theta}{1-m(\beta)}\,e^{-\beta t}\qquad\text{for all real }t\ge 0.
+\end{equation}
+Setting \phantomsection\label{def:C0}$C_0:=\theta/(1-m(\beta))$ gives $\Pp(T>t)\le C_0e^{-\beta t}$ for every
+$t\ge 0$. \Cref{rem:supermartingale} below removes the prefactor $C_0$, so that \eqref{eq:main_tail} holds with
+$c=\beta$, proving \cref{thm:main}.
+\end{proof}
+
+\begin{remark}[Supermartingale derivation with unit prefactor]\label{rem:supermartingale}
+An alternative derivation removes the prefactor $C_0$ in \eqref{eq:markov_bound} directly. Let
+\phantomsection\label{def:WjFj}$\mathcal{F}_j$ be the $\sigma$-algebra generated by the outcomes of the first $j$
+trials (frozen once success occurs), and set
+\[
+  W_j\ :=\ \mathbf{1}_{\{K\ge j\}}\,\exp\!\left(\beta\sum_{i=1}^{j}\left(1+\frac{2R_i}{\delta}\right)\right)
+  \qquad(j\ge 0,\ W_0=1).
+\]
+By \cref{prop:word_law}, $\Ee[W_{j+1}\mid\mathcal{F}_j]=m(\beta)W_j\le W_j$, so $(W_j)_{j\ge 0}$ is a nonnegative
+supermartingale. Stopping at the first $j$ with $W_j>e^{\beta t}$ and taking $N\to\infty$ gives
+$\Pp(\sup_{j\ge 0} W_j > e^{\beta t})\le \Ee[W_0]e^{-\beta t}=e^{-\beta t}$. On $\{T>t\}\subseteq\{S>t\}$,
+\eqref{eq:spent} forces $W_K>e^{\beta t}$, whence $\Pp(T>t)\le e^{-\beta t}$ for every real $t\ge 0$.
+\end{remark}
+
+\begin{remark}[Moving targets and $\alpha\le 1$]\label{rem:extensions}
+\phantomsection\label{def:gmov}Let $g:[0,\infty)\to\RR^2$ be deterministic and measurable, and let $T^g$ be the first
+$t\ge 0$ at which $g(t)$ lies in an unbounded component of $B_t$. Then $\Pp(T^g>t)\le e^{-\beta t}$ for all $t\ge 0$,
+with the same $\beta$. Make the trial at time $s_i$ around $g(s_i)$, with the reveal disk centered there.
+Conditionally on the record, the thinned configuration is a homogeneous Poisson process of intensity $\rho$, so the
+reveal radius has the same law at every center; the bound \eqref{eq:grk} on the probability of visiting a disk does
+not depend on its center; and the sets $E_i$ are still determined by the record. No growth condition on $g$ is
+needed, unlike in~\cite[Theorem~2.5]{GJLV26}.
+
+\phantomsection\label{def:calpha}The conclusion of \cref{thm:main} also holds when the Cauchy motion is replaced by
+the isotropic $\alpha$-stable motion with $\alpha\in(0,1]$. Its density at lag $k$ is at most $c_\alpha k^{-2/\alpha}$
+for a constant $c_\alpha>0$, so the charge $\sum_{k\ge 1}\min\{1,\pi c_\alpha r^2 k^{-2/\alpha}\}$ of a disk of radius
+$r\ge 2$ is $O(r^\alpha)$, hence $O(r)$, and the same schedule and generating function apply with other constants.
+\end{remark}
+
+\begin{remark}[Where the hypotheses are used, and planar Brownian motion]\label{rem:boundaries}
+Three structural features of the model play substantive roles in the proof:
+\begin{enumerate}
+\item \emph{General position and bounded radii.} For deterministic configurations, open and closed unit-disk
+connectivity differ at tangent pairs such as $(0,0)$ and $(2,0)$ (which are disconnected as open disks and give $R=2$,
+whereas closed disks touch), which is why \cref{lem:static} uses general position.
+Likewise, with unbounded random radii, a single unexamined center at $(3,0)$ of radius $4$ covers the origin even
+though $D_2$ contains no centers; thus the fixed-radius locality criterion \eqref{eq:R_def} does not apply directly
+without controlling radius tails.
+\item \emph{Supercritical slack $\delta>0$.} The scheduler requires $\rho<\lambda$ ($\delta=1-\rho/\lambda>0$); at
+$\delta=0$ any nonempty failure record imposes positive load at every finite later integer time, preventing new trials.
+\item \emph{Why planar Brownian motion does not satisfy \eqref{eq:charge}.} In the planar Brownian dynamic Boolean
+model~\cite{PSSS11} (increment covariance $kI_2$), the probability that a trajectory starting at $0$ lies in $D_r$ at
+lag $k$ is $1-e^{-r^2/(2k)}\sim r^2/(2k)$, whose sum over $k\ge 1$ diverges logarithmically. The $O(k^{-2})$ planar
+Cauchy transition decay is therefore precisely what converts the adaptive trial load into a finite, linear-in-$r$ total
+charge \eqref{eq:charge}.
+\end{enumerate}
+\end{remark}
+
+\section{Deterministic verification}\label{sec:checks}
+
+The finite-configuration reveal criterion, the exhaustive adaptive-schedule skip bound, the planar Cauchy transition
+density and charge bounds, the generating-function/supermartingale calculations on an explicit geometric reveal law,
+and the planar Brownian divergence contrast have been checked by the standalone pure-Python deterministic script
+\texttt{code/verify\_cauchy\_percolation.py} (standard library only, zero random sampling; complete transcript in
+\texttt{code/verify\_output.txt}). \Cref{tab:checks} summarizes the exact scope of each suite. (The continuum sharpness
+estimate \eqref{eq:vacant_arm} and the infinite-dimensional Poisson-splitting step of \cref{prop:word_law} are proved
+analytically in \cref{sec:static,sec:thinning} and are not simulated.)
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of deterministic verification suites in \texttt{code/verify\_cauchy\_percolation.py} (Python standard
+library only, zero Monte Carlo).}\label{tab:checks}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\toprule
+Suite & Mathematical check performed & Outcome \\
+\midrule
+1. Local reveal criterion &
+Exact rational verification of $R$ and $C_R=C$ on 10 collinear and 2D unit-disk configurations (incl.\ tangent pair
+$(0,0),(2,0)$) plus radius-$4$ counterexample at $(3,0)$ (\cref{sec:static}, \cref{rem:boundaries}) &
+Exact match ($10/10$ + counterexample) \\
+2. Exhaustive rational trial schedules &
+Exact rational simulation of all $341$ failure words of lengths $0$--$4$ over radii $\{2,3,5,8\}$, each with
+$\delta\in\{\frac{1}{32},\frac{1}{8},\frac{1}{2},\frac{3}{4}\}$ ($1{,}364$ cases), checking $S=K+|\mathcal{J}|$, exact load allocation
+$\le\frac{3}{2}\sum R_i$, and equality admissions &
+Exact match ($1{,}364/1{,}364$, $1{,}020$ eq., $\max S=146$) \\
+3. 2D Cauchy density \& charge bounds &
+Floating-point check of $p_k(0)=1/(2\pi k^2)$ ($k\le 50$), of the disk mass $1-k/\sqrt{k^2+r^2}\le g_r(k)$ ($r\le 20, k\le 200$),
+and $\sum_{k\ge 1}g_r(k)\le\frac{3}{2}r$ with tail bound ($r\le 50$) (\eqref{eq:pk_sup}--\eqref{eq:charge}) &
+All bounds passed ($\max\text{ratio}\le 1$, $\max\text{charge}/r\le 1.405$) \\
+4. MGF \& supermartingale algebra &
+Floating-point check of the geometric-series identity $\sum_{j\ge 0}\theta m(\beta)^j=\theta/(1-m(\beta))$ and of the inequality
+$m(\beta)<1$ on a geometric reveal law (\cref{sec:proof}, \cref{rem:supermartingale}) &
+Agreement to $<10^{-13}$ \\
+5. Brownian motion contrast &
+Partial sums $\sum_{k=1}^N (1-e^{-r^2/(2k)})$ at $r=2$ ($N=10^3, 10^4$) illustrating logarithmic divergence vs.\ Cauchy
+finite charge $\le 3$ (\cref{rem:boundaries}) &
+Confirmed ($>12.0$ and $>16.5$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\needspace{16\baselineskip}
+\section{Open problems}\label{sec:open}
+The first two questions continue the discussion in~\cite[\S2.4]{GJLV26}.
+{\sloppy\begin{enumerate}
+\item \emph{$\alpha\in(1,2)$, higher dimensions, and random radii.} For $\alpha\in(1,2)$ the bound on the
+visit-density charge of a disk of radius $r$ is of order $r^\alpha$, and an exponential tail for the reveal radius
+gives no exponential moment of $r^\alpha$, so the argument here does not apply. For $d\ge 3$ one also needs an exponential tail for
+the radius of a finite occupied cluster above criticality, and unbounded random radii need a localized reveal test.
+\item \emph{Fast targets.} \phantomsection\label{def:Tg}For a linearly moving target $g_\beta$, decide whether
+percolation is detected strictly faster than at a fixed point, that is, compare the exponential decay rates of
+$\Pp(T^{g_\beta}>t)$ and $\Pp(T>t)$. Gracar, Jahnel, L\"uchtrath, and Vu conjecture in~\cite[\S2.4]{GJLV26} that
+$\lim_{\beta\to\infty}\lim_{t\to\infty}t^{-1}\log\Pp(T^{g_\beta}>t)=\log(1-\theta_\lambda)$, where
+\phantomsection\label{def:thlam}$\theta_\lambda$ is the probability that a fixed point lies in an unbounded component
+at a fixed time. The bound of \cref{rem:extensions} is the same for every target and does not separate them.
+\item \emph{The exact rate.} Does $-t^{-1}\log\Pp(T>t)$ converge as $t\to\infty$? The restart scheme bounds the
+probability from above only and discards part of the particles, so it does not identify the rate.
+\item \emph{Near criticality.} How does the best constant $c$ in \cref{thm:main} behave as
+$\lambda\downarrow\lambda_c$? The constant obtained here depends on the density slack $\delta$ and on the constants
+of the static sharpness estimate, and is not expected to be optimal.
+\item \emph{Targets that react to the particles.} Does an exponential tail survive for a target of bounded speed
+that may depend on the past of the particle trajectories? The proof uses that the center of each inspected disk is determined independently of
+the particles that have not yet been examined.
+\end{enumerate}\par}
+
+\section*{Code and data availability}
+{\sloppy The standalone verification script \texttt{code/verify\_cauchy\_percolation.py} and its saved output
+\texttt{code/verify\_output.txt} are available with the source files and the compiled paper at
+\url{https://github.com/yspennstate/planar-cauchy-percolation-exponential-tail}. No observational data were generated
+or analysed. The research methodology is documented at \url{https://github.com/yspennstate/math-brain-public}, and the
+Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+The author acknowledges the Math Brain~\cite{MathBrainRepo,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus
+Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+research problem, set the goals and directed the agents. Background results on continuum percolation, sharpness of the
+phase transition, and Brownian mobile geometric graphs are due to Meester and Roy~\cite{MR96}, Peres, Sinclair, Sousi,
+and Stauffer~\cite{PSSS11}, and Ahlberg, Tassion, and Teixeira~\cite{ATT18}. The sub-exponential percolation-time tail
+for $\alpha$-stable dynamic Boolean models and the open problem of removing the diverging correction $f(t)$ are due to
+Gracar, Jahnel, L\"uchtrath, and Vu~\cite[Theorem~2.5 and \S2.4]{GJLV26}. To the author's knowledge, \cref{thm:main} is new; it removes the correction $f(t)$ in the planar unit-disk Cauchy
+model by means of an adaptive thinning construction (\cref{lem:static,prop:word_law}). One OpenAI Codex agent
+developed the proof and a second Codex agent audited it; a Google Gemini agent expanded it into the manuscript and
+figure and wrote the script
+\texttt{code/verify\_cauchy\_percolation.py}. A Claude agent (Anthropic) read the proofs, compared the cited
+statements of~\cite{ATT18,GJLV26} with their arXiv texts, edited the introduction and these declarations, and ran
+the script, whose output is in \texttt{code/verify\_output.txt}. A second Claude agent then examined the paper
+independently and found that the proof also covers moving targets and $\alpha\le 1$
+(\cref{rem:extensions}). A third Claude agent checked those points, revised the text and added to the open problems. In
+all, six agents worked one after another, each from the files left by those before it; the Claude agents ran Claude
+Sonnet 5.6 when they wrote and checked this text. No proof assistant was used. The author directed the work.
+The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+{\footnotesize
+\needspace{30\baselineskip}
+\begin{thebibliography}{10}
+
+\bibitem{ATT18}
+D.~Ahlberg, V.~Tassion, and A.~Teixeira,
+\emph{Sharpness of the phase transition for continuum percolation in $\RR^2$},
+Probab.\ Theory Related Fields \textbf{172} (2018), 525--581.
+\url{https://doi.org/10.1007/s00440-017-0815-8} (\url{https://arxiv.org/abs/1605.05926})
+
+\bibitem{BMW97}
+J.~van~den~Berg, R.~Meester, and D.~G.~White,
+\emph{Dynamic Boolean models},
+Stochastic Process.\ Appl.\ \textbf{69} (1997), 247--257.
+\url{https://doi.org/10.1016/S0304-4149(97)00044-6}
+
+\bibitem{GJLV26}
+P.~Gracar, B.~Jahnel, L.~L\"uchtrath, and A.~D.~Vu,
+\emph{Detection, coverage and percolation in dynamic Boolean models with random radii based on $\alpha$-stable processes},
+preprint, February 2026.
+\url{https://arxiv.org/abs/2602.22109}
+
+\bibitem{MR96}
+R.~Meester and R.~Roy,
+\emph{Continuum Percolation},
+Cambridge Tracts in Mathematics, vol.~119, Cambridge University Press, 1996.
+\url{https://doi.org/10.1017/CBO9780511895357}
+
+\bibitem{PSSS11}
+Y.~Peres, A.~Sinclair, P.~Sousi, and A.~Stauffer,
+\emph{Mobile geometric graphs: detection, coverage and percolation},
+Probab.\ Theory Related Fields \textbf{156} (2013), 273--305.
+\url{https://doi.org/10.1007/s00440-012-0428-1} (\url{https://arxiv.org/abs/1008.0075})
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small\setlength{\LTpre}{4pt}\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$D_r(x)$, $D_r$, $|\cdot|$ & open Euclidean disk of radius $r$ at $x$ (or $0$) and Euclidean norm & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:Dr]{p.~\pageref*{def:Dr}}}\\
+$\lambda$, $\xi$, $t$ & Poisson intensity, Fourier frequency in $\RR^2$, continuous time parameter & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:lam]{p.~\pageref*{def:lam}}}\\
+$B_t$ & occupied union of open unit disks centered at particle positions at time $t$ & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:Bt]{p.~\pageref*{def:Bt}}}\\
+$\lambda_c$ & critical intensity for unbounded continuum percolation of $B_0$ & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:lamc]{p.~\pageref*{def:lamc}}}\\
+$T$ & percolation time: first $t\ge 0$ with $0$ in an unbounded component of $B_t$ & \mbox{\cref{sec:intro}} & (\ref*{eq:T_def}), \mbox{\hyperref[eq:T_def]{p.~\pageref*{eq:T_def}}}\\
+$\alpha$, $d$ & stability index of the isotropic stable motion and space dimension & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:alphad]{p.~\pageref*{def:alphad}}}\\
+$f(t)$, $\omega(1)$ & diverging correction in the tail bound of earlier work; a function tending to infinity & \mbox{\cref{sec:intro}} & opening, \mbox{\hyperref[def:alphad]{p.~\pageref*{def:alphad}}}\\
+$g(t)$, $T^g$ & deterministic moving target and its percolation time & \mbox{\cref{sec:proof}} & Remark~\ref*{rem:extensions}, \mbox{\hyperref[def:gmov]{p.~\pageref*{def:gmov}}}\\
+$g_\beta$, $\theta_\lambda$ & linear moving target; probability of percolating at a fixed time & \mbox{\cref{sec:open}} & open problems, \mbox{\hyperref[def:thlam]{p.~\pageref*{def:thlam}}}\\
+$c_\alpha$ & constant in the bound on the $\alpha$-stable density & \mbox{\cref{sec:proof}} & Remark~\ref*{rem:extensions}, \mbox{\hyperref[def:calpha]{p.~\pageref*{def:calpha}}}\\
+$\Pp$, $c$ & probability and exponential decay rate & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:main}, \mbox{\hyperref[eq:main_tail]{p.~\pageref*{eq:main_tail}}}\\
+$\rho$ & auxiliary supercritical intensity in $(\lambda_c,\lambda)$ & \mbox{\cref{sec:intro}} & after Thm.~\ref*{thm:main}, \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\
+$\delta$ & density-loss budget $1-\rho/\lambda$ & \mbox{\cref{sec:intro}} & after Thm.~\ref*{thm:main}, \mbox{\hyperref[def:delta]{p.~\pageref*{def:delta}}}\\
+$C$, $C_r$ & open origin component using all centers or only centers in $D_r$ & \mbox{\cref{sec:static}} & opening, \mbox{\hyperref[def:CCr]{p.~\pageref*{def:CCr}}}\\
+$R$, $\NN$ & local reveal radius $\inf\{r\ge 2 : C_r\cap\partial D_{r-1}=\varnothing\}$ and positive integers & \mbox{\cref{sec:static}} & (\ref*{eq:R_def}), \mbox{\hyperref[eq:R_def]{p.~\pageref*{eq:R_def}}}\\
+$M$ & outer radius $\sup\{|x|:x\in C\}$ of bounded origin component ($0$ if empty) & \mbox{\cref{sec:static}} & after (\ref*{eq:R_def}), \mbox{\hyperref[def:Mrad]{p.~\pageref*{def:Mrad}}}\\
+$\theta$, $\Pp_\rho$ & static percolation probability $\Pp_\rho(R=\infty)$ and static intensity-$\rho$ law & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static}, \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+$A$, $a$ & static reveal-radius exponential tail constants in $\Pp_\rho(r\le R<\infty)\le Ae^{-ar}$ & \mbox{\cref{sec:static}} & (\ref*{eq:static_tail}), \mbox{\hyperref[def:Aa]{p.~\pageref*{def:Aa}}}\\
+$b$ & shrunk radius in $(\sqrt{\lambda_c/\rho},1)$ & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static} proof, \mbox{\hyperref[def:b_rad]{p.~\pageref*{def:b_rad}}}\\
+$V_b$ & complement of the closed disks of radius $b$ & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static} proof, \mbox{\hyperref[def:Vb]{p.~\pageref*{def:Vb}}}\\
+$A_b$, $a_b$, $r_0$ & vacant one-arm exponential decay constants and arm distance in $V_b$ & \mbox{\cref{sec:static}} & (\ref*{eq:vacant_arm}), \mbox{\hyperref[def:Abab]{p.~\pageref*{def:Abab}}}\\
+$\Gamma$ & unique outer Jordan boundary curve of $\overline{C}$ inside $V_b$ & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static} proof, \mbox{\hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}}\\
+$x_*$, $y_*$ & radial extremum on $\Gamma$ ($|x_*|=M$) and opposite-ray boundary point on $\Gamma$ & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static} proof, \mbox{\hyperref[def:xstar]{p.~\pageref*{def:xstar}}}\\
+$h$, $z$ & lattice spacing $(1-b)/2$ and nearest point in $h\ZZ^2$ & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static} proof, \mbox{\hyperref[def:hlat]{p.~\pageref*{def:hlat}}}\\
+$A'$ & lattice point count constant & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static} proof, \mbox{\hyperref[def:Aprime]{p.~\pageref*{def:Aprime}}}\\
+$m$ & integer floor $\lfloor M\rfloor$ of the outer radius of $C$ & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static} proof, \mbox{\hyperref[def:mfloor]{p.~\pageref*{def:mfloor}}}\\
+$\mathcal{P}$, $w$, $u$, $\NN_0$ & marked Poisson trajectory measure, path $(w_n)_{n\in\NN_0}$, uniform mark, $\NN\cup\{0\}$ & \mbox{\cref{sec:thinning}} & opening, \mbox{\hyperref[def:Pmeas]{p.~\pageref*{def:Pmeas}}}\\
+$\nu$ & path intensity measure per unit $\lambda$ & \mbox{\cref{sec:thinning}} & opening, \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$p_k$, $k$ & planar Cauchy transition density at time lag $k\ge 1$ ($z$ is its space variable there) & \mbox{\cref{sec:thinning}} & (\ref*{eq:pk_sup}), \mbox{\hyperref[eq:pk_sup]{p.~\pageref*{eq:pk_sup}}}\\
+$g_r(k)$ & one-disk visit-density loss bound $\min\{1,r^2/(2k^2)\}$ & \mbox{\cref{sec:thinning}} & (\ref*{eq:grk}), \mbox{\hyperref[eq:grk]{p.~\pageref*{eq:grk}}}\\
+$L(n)$ & cumulative load at integer time $n$ & \mbox{\cref{sec:thinning}} & (\ref*{eq:load}), \mbox{\hyperref[eq:load]{p.~\pageref*{eq:load}}}\\
+$s_i$, $r_i$ & $i$-th trial time and its failure radius & \mbox{\cref{sec:thinning}} & failure record, \mbox{\hyperref[def:record]{p.~\pageref*{def:record}}}\\
+$H$, $U_H$ & failure record $((s_i,r_i))$ and the excluded trajectories & \mbox{\cref{sec:thinning}} & failure record, \mbox{\hyperref[def:record]{p.~\pageref*{def:record}}}\\
+$a_H$ & density of the remaining time-$n$ marginal & \mbox{\cref{sec:thinning}} & after (\ref*{eq:UH}), \mbox{\hyperref[def:aH]{p.~\pageref*{def:aH}}}\\
+$K$, $R_i$ & total number of failed trials before success and $i$-th random failure radius & \mbox{\cref{sec:thinning}} & Prop.~\ref*{prop:word_law}, \mbox{\hyperref[def:KRi]{p.~\pageref*{def:KRi}}}\\
+$A_i$, $E_i$ & visit events $\{w_{s_i}\in D_{r_i}\}$ and disjoint partition sets & \mbox{\cref{sec:thinning}} & Prop.~\ref*{prop:word_law} proof, \mbox{\hyperref[def:AiEi]{p.~\pageref*{def:AiEi}}}\\
+$H_i$ & prefix record $((s_\ell,r_\ell))_{\ell<i}$ & \mbox{\cref{sec:thinning}} & Prop.~\ref*{prop:word_law} proof, \mbox{\hyperref[def:Hi]{p.~\pageref*{def:Hi}}}\\
+$S$, $\mathcal{J}$ & integer time $s_{K+1}$ of first success and set of skipped times before $S$ & \mbox{\cref{sec:proof}} & Thm.~\ref*{thm:main} proof, \mbox{\hyperref[def:SJ]{p.~\pageref*{def:SJ}}}\\
+$m(\beta)$, $\beta$, $\beta_*$ & finite-failure generating function, exponential tilt and threshold & \mbox{\cref{sec:proof}} & (\ref*{eq:mbeta}), \mbox{\hyperref[eq:mbeta]{p.~\pageref*{eq:mbeta}}}\\
+$C_0$ & prefactor $\theta/(1-m(\beta))$ & \mbox{\cref{sec:proof}} & Thm.~\ref*{thm:main} proof, \mbox{\hyperref[def:C0]{p.~\pageref*{def:C0}}}\\
+$W_j$, $\mathcal{F}_j$ & failure-cost supermartingale and trial-outcome filtration & \mbox{\cref{sec:proof}} & Rem.~\ref*{rem:supermartingale}, \mbox{\hyperref[def:WjFj]{p.~\pageref*{def:WjFj}}}\\
+$\Ee$, $\mathbf{1}_A$ & expectation and indicator of an event & \mbox{\cref{sec:proof}} & Remark~\ref*{rem:supermartingale}, \mbox{\hyperref[def:WjFj]{p.~\pageref*{def:WjFj}}}\\
+$\inf\varnothing$ & equal to $\infty$ by convention & \mbox{\cref{sec:intro}} & (\ref*{eq:T_def}), \mbox{\hyperref[eq:T_def]{p.~\pageref*{eq:T_def}}}\\
+$\RR^2$, $\QQ^2$, $I_2$ & the plane, its rational points, the $2\times 2$ identity & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static}, \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+$\partial D$, $O(\cdot)$ & boundary circle of a disk; bound up to a constant & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static}, \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+$\tau$, $N$ & integration variable; a large integer that tends to infinity or bounds a sum & \mbox{\cref{sec:thinning}} & (\ref*{eq:pk_sup}), \mbox{\hyperref[eq:pk_sup]{p.~\pageref*{eq:pk_sup}}}\\
+$j(n)$ & number of failed trials before a skipped time $n$ & \mbox{\cref{sec:proof}} & load bound, \mbox{\hyperref[def:C0]{p.~\pageref*{def:C0}}}\\
+\end{longtable}}
+
+\end{document}

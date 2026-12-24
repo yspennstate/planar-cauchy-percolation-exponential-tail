@@ -1,0 +1,7 @@
+=== Planar Cauchy Percolation Time: Deterministic Verification Suite ===
+[SUITE 1] Local reveal-radius checks: 10/10 collinear & 2D configurations + random-radius counterexample EXACT MATCH
+[SUITE 2] Exhaustive exact rational schedules: 1364 words (lengths 0..4, 4 thresholds), exact-threshold admissions=1020, max S=146, alloc <= (3/2)*sum(r) EXACT MATCH
+[SUITE 3] 2D Cauchy density & charge bounds: exact p_k(0)=1/(2*pi*k^2), max(exact_mass/g_r)=0.999925 <= 1, max(sum g_r / r)=1.404179 <= 1.5 < 2 PASS
+[SUITE 4] Generating function & supermartingale check: m(0.005)=0.8132640349 < 1, theta/(1-m)=1.6065464404 PASS
+[SUITE 5] Planar Brownian motion contrast (r=2): sum_{k=1..1000}=12.7708, sum_{k=1..10000}=17.3732 (diverges ~ 2*ln N, vs Cauchy <= 3) PASS
+ALL_VERIFICATIONS_PASS (4.662s)
