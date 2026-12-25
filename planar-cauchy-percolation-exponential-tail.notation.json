@@ -1,0 +1,495 @@
+{
+  "labels": {
+    "def:Aa": [
+      "2",
+      "4",
+      "section*.13"
+    ],
+    "def:Abab": [
+      "2",
+      "4",
+      "section*.16"
+    ],
+    "def:AiEi": [
+      "3",
+      "7",
+      "section*.31"
+    ],
+    "def:Aprime": [
+      "2",
+      "5",
+      "section*.21"
+    ],
+    "def:Bt": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:C0": [
+      "4",
+      "8",
+      "section*.34"
+    ],
+    "def:CCr": [
+      "2",
+      "3",
+      "section*.9"
+    ],
+    "def:Dr": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:Gamma": [
+      "2",
+      "5",
+      "section*.17"
+    ],
+    "def:Hi": [
+      "3",
+      "7",
+      "section*.30"
+    ],
+    "def:I2": [
+      "3",
+      "9",
+      "section*.39"
+    ],
+    "def:KRi": [
+      "3",
+      "6",
+      "section*.29"
+    ],
+    "def:Mrad": [
+      "2",
+      "4",
+      "section*.11"
+    ],
+    "def:N": [
+      "4",
+      "8",
+      "section*.36"
+    ],
+    "def:Pmeas": [
+      "3",
+      "5",
+      "section*.22"
+    ],
+    "def:SJ": [
+      "4",
+      "7",
+      "section*.32"
+    ],
+    "def:Vb": [
+      "2",
+      "4",
+      "section*.15"
+    ],
+    "def:WjFj": [
+      "4",
+      "8",
+      "section*.35"
+    ],
+    "def:aH": [
+      "3",
+      "6",
+      "section*.28"
+    ],
+    "def:alphad": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:b_rad": [
+      "2",
+      "4",
+      "section*.14"
+    ],
+    "def:calpha": [
+      "5",
+      "9",
+      "section*.38"
+    ],
+    "def:delta": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "def:gmov": [
+      "5",
+      "8",
+      "section*.37"
+    ],
+    "def:hlat": [
+      "2",
+      "5",
+      "section*.19"
+    ],
+    "def:jn": [
+      "4",
+      "7",
+      "section*.33"
+    ],
+    "def:lam": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "def:lamc": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "def:mfloor": [
+      "2",
+      "5",
+      "section*.20"
+    ],
+    "def:nu": [
+      "3",
+      "5",
+      "section*.24"
+    ],
+    "def:record": [
+      "3",
+      "6",
+      "section*.27"
+    ],
+    "def:rho": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "def:theta": [
+      "2",
+      "4",
+      "section*.12"
+    ],
+    "def:thlam": [
+      "2",
+      "10",
+      "section*.41"
+    ],
+    "def:xstar": [
+      "2",
+      "5",
+      "section*.18"
+    ],
+    "eq:R_def": [
+      "3",
+      "3",
+      "equation.3"
+    ],
+    "eq:T_def": [
+      "1",
+      "2",
+      "equation.1"
+    ],
+    "eq:grk": [
+      "7",
+      "5",
+      "equation.7"
+    ],
+    "eq:load": [
+      "9",
+      "6",
+      "equation.9"
+    ],
+    "eq:main_tail": [
+      "2",
+      "2",
+      "equation.2"
+    ],
+    "eq:mbeta": [
+      "16",
+      "8",
+      "equation.16"
+    ],
+    "eq:pk_sup": [
+      "6",
+      "5",
+      "equation.6"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:open": [
+      "6",
+      "10",
+      "section.6"
+    ],
+    "sec:proof": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:static": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:thinning": [
+      "3",
+      "5",
+      "section.3"
+    ]
+  },
+  "pdf": "1363a617c556f4bef1a4050dc5b244e9a4a43f4c8a6d6619e97c005561740f84",
+  "review": {
+    "items": {
+      "66:s_1@sec:thinning": {
+        "reason": "the first trial time belongs to the trial times row",
+        "row": 32
+      },
+      "70:B_0": {
+        "reason": "the Brownian or Cauchy path evaluated at time zero",
+        "row": 3
+      },
+      "70:C_R": {
+        "reason": "constant depending on R from the constants row",
+        "row": 14
+      },
+      "70:D_R": {
+        "reason": "disk of radius R from the disk row",
+        "row": 1
+      },
+      "70:D_{R-1}": {
+        "reason": "disk of radius one smaller, same disk notation",
+        "row": 1
+      },
+      "70:D_{r-1}": {
+        "reason": "disk of radius r minus one, disk notation",
+        "row": 1
+      },
+      "70:D_{r_0}": {
+        "reason": "disk of the base radius, disk notation",
+        "row": 1
+      },
+      "70:D_{r_i}": {
+        "reason": "disk of the i th trial radius, disk notation",
+        "row": 1
+      },
+      "70:E_1": {
+        "reason": "first event in the same family of events",
+        "row": 36
+      },
+      "70:E_{j+1}": {
+        "reason": "the event of surviving the first j trials",
+        "row": 36
+      },
+      "70:R_1": {
+        "reason": "first reveal radius from the reveal radii row",
+        "row": 35
+      },
+      "70:R_j": {
+        "reason": "j th reveal radius from the reveal radii row",
+        "row": 35
+      },
+      "70:R_{j+1}": {
+        "reason": "the next reveal radius from the radii row",
+        "row": 35
+      },
+      "70:T^{g_\\beta}": {
+        "reason": "percolation time of a moving target, T g row",
+        "row": 8
+      },
+      "70:W_0": {
+        "reason": "starting value of the process W listed there",
+        "row": 41
+      },
+      "70:\\ZZ^2": {
+        "reason": "the standard integer lattice in the plane",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "the usual circle constant, not paper specific notation",
+        "row": 0
+      },
+      "70:\\sigma": {
+        "reason": "the words sigma algebra, a standard term of probability",
+        "row": 0
+      },
+      "70:a_{H_i}": {
+        "reason": "the density a H for the i th history",
+        "row": 34
+      },
+      "70:b^2": {
+        "reason": "square of the scale factor b listed there",
+        "row": 19
+      },
+      "70:e^\\betaS": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^\\betat": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\betat}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\rho\\pi}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-a_b(m-1)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-a_br_0}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-ar}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-ct}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-k\\tau}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-k|\\xi|}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-r^2/(2k)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-t|\\xi|}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{\\beta(1+2r/\\delta)}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{\\beta_*}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{a_bm/2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:g_{R_i}": {
+        "reason": "load function g with the random radius index",
+        "row": 30
+      },
+      "70:g_{r_i}": {
+        "reason": "load function g at a fixed trial radius",
+        "row": 30
+      },
+      "70:i": {
+        "reason": "a summation and product index, local use only",
+        "row": 0
+      },
+      "70:k^2": {
+        "reason": "square of the time lag listed with p k",
+        "row": 29
+      },
+      "70:k^{-2/\\alpha}": {
+        "reason": "stable decay power multiplying the constant c alpha",
+        "row": 10
+      },
+      "70:k^{-2}": {
+        "reason": "a decay rate written with the standard order symbol",
+        "row": 45
+      },
+      "70:o": {
+        "reason": "standard little order symbol for a vanishing term",
+        "row": 45
+      },
+      "70:r": {
+        "reason": "radius of the disk listed in the disk row",
+        "row": 1
+      },
+      "70:r^2": {
+        "reason": "square of the disk radius from the disk row",
+        "row": 1
+      },
+      "70:r^\\alpha": {
+        "reason": "power of the radius inside an order bound",
+        "row": 45
+      },
+      "70:r_1": {
+        "reason": "first trial radius from the trial radii row",
+        "row": 32
+      },
+      "70:r_j": {
+        "reason": "a trial radius from the trial radii row",
+        "row": 32
+      },
+      "70:s": {
+        "reason": "an integer time index of the path, local dummy variable",
+        "row": 27
+      },
+      "70:s_2": {
+        "reason": "second trial time from the trial times row",
+        "row": 32
+      },
+      "70:s_j": {
+        "reason": "a trial time from the trial times row",
+        "row": 32
+      },
+      "70:s_{j+1}": {
+        "reason": "the next trial time from the trial times row",
+        "row": 32
+      },
+      "70:t^{-1}": {
+        "reason": "reciprocal of the time t in a limit",
+        "row": 2
+      },
+      "70:t_1": {
+        "reason": "an auxiliary real time used in the measurability remark",
+        "row": 2
+      },
+      "70:target-row-11@eq:main_tail": {
+        "reason": "the constant c is fixed in the main tail bound shown here",
+        "row": 11
+      },
+      "70:target-row-42@def:WjFj": {
+        "reason": "the indicator symbol appears in the definition of W j here",
+        "row": 42
+      },
+      "70:target-row-43@eq:T_def": {
+        "reason": "infimum of the empty set convention belongs to this definition",
+        "row": 43
+      },
+      "70:target-row-44@def:theta": {
+        "reason": "plane and rational points are used where theta is introduced",
+        "row": 44
+      },
+      "70:target-row-45@def:theta": {
+        "reason": "boundary and order symbols are standard and used around this passage",
+        "row": 45
+      },
+      "70:target-row-47@def:jn": {
+        "reason": "this label sits just before the words defining j of n",
+        "row": 47
+      },
+      "70:target-row-9@def:thlam": {
+        "reason": "the linear moving target g beta is named in the fast targets problem this link opens",
+        "row": 9
+      },
+      "70:w_n": {
+        "reason": "value of the path w at time n",
+        "row": 27
+      },
+      "70:w_{s_i}": {
+        "reason": "path value at the i th trial time",
+        "row": 27
+      }
+    },
+    "source": "4313bb460efa0ed3082440622eb2ba5449c1e6489486509ecfee0cee3fecf8a8"
+  },
+  "source": "4313bb460efa0ed3082440622eb2ba5449c1e6489486509ecfee0cee3fecf8a8",
+  "version": "1.0"
+}

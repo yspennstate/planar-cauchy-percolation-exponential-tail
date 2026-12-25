@@ -92,8 +92,11 @@ radii. For the percolation time at any supercritical intensity $\lambda>\lambda_
 $\Pp(T>t)\le\exp(-ct/f(t))$ for every slowly diverging function $f(t)=\omega(1)$~\cite[Theorem~2.5]{GJLV26}, and
 explicitly noted in~\cite[\S2.4]{GJLV26} that the correction $f$ in the tail estimate of the percolation time
 \emph{``may be removable, but only with the help of new proof ideas.''}
-The same bound holds for Brownian motion ($\alpha=2$)~\cite[Remark~2.6]{GJLV26}, which improves the logarithmic
-correction of~\cite{PSSS11}.
+For Brownian motion ($\alpha=2$) in dimensions $d\ge 3$, \cite[Remark~2.6]{GJLV26} states the same bound, which improves
+the logarithmic correction of~\cite{PSSS11}. For standard planar Brownian motion no such bound holds with a slowly growing
+$f$: the origin is covered by a disk at time $T$, so $T$ is not smaller than the first time at which the origin is detected,
+and by~\cite[Theorem~1.1 and Remark~1.3]{PSSS11} this gives $\Pp(T>t)\ge\exp\bigl(-(2\pi+o(1))\lambda t/\log t\bigr)$. In
+the plane the factor $f$ must therefore be at least of order $\log t$.
 
 Our main theorem removes the factor $f$ in the planar unit-disk Cauchy model ($\alpha=1$, $d=2$). As
 in~\cite{PSSS11,GJLV26}, the proof restarts from a thinned copy of the particle system at integer times; the new point
@@ -470,7 +473,7 @@ Since $\theta>0$ by \cref{lem:static}, $K<\infty$ almost surely, and therefore $
 finite record schedules a finite next trial time).
 
 We now bound $S$ deterministically in terms of the realized failure radii $R_1,\dots,R_K$. At every skipped time
-$n\in\mathcal{J}$, the cumulative load exceeds $\delta$: letting $j(n)\in\{1,\dots,K\}$ be the number of failed trials
+$n\in\mathcal{J}$, the cumulative load exceeds $\delta$: letting $j(n)\in\{1,\dots,K\}$ be \phantomsection\label{def:jn}the number of failed trials
 strictly preceding time $n$, we have $\delta < \sum_{i=1}^{j(n)} g_{R_i}(n-s_i)$. Summing over all $n\in\mathcal{J}$
 and reversing the order of summation gives
 \[
@@ -529,7 +532,8 @@ trials (frozen once success occurs), and set
   \qquad(j\ge 0,\ W_0=1).
 \]
 By \cref{prop:word_law}, $\Ee[W_{j+1}\mid\mathcal{F}_j]=m(\beta)W_j\le W_j$, so $(W_j)_{j\ge 0}$ is a nonnegative
-supermartingale. Stopping at the first $j$ with $W_j>e^{\beta t}$ and taking $N\to\infty$ gives
+supermartingale. Stopping at the first $j$ with $W_j>e^{\beta t}$, or at \phantomsection\label{def:N}a time $N$ if that comes first, and then
+letting $N\to\infty$ gives
 $\Pp(\sup_{j\ge 0} W_j > e^{\beta t})\le \Ee[W_0]e^{-\beta t}=e^{-\beta t}$. On $\{T>t\}\subseteq\{S>t\}$,
 \eqref{eq:spent} forces $W_K>e^{\beta t}$, whence $\Pp(T>t)\le e^{-\beta t}$ for every real $t\ge 0$.
 \end{remark}
@@ -561,7 +565,7 @@ without controlling radius tails.
 \item \emph{Supercritical slack $\delta>0$.} The scheduler requires $\rho<\lambda$ ($\delta=1-\rho/\lambda>0$); at
 $\delta=0$ any nonempty failure record imposes positive load at every finite later integer time, preventing new trials.
 \item \emph{Why planar Brownian motion does not satisfy \eqref{eq:charge}.} In the planar Brownian dynamic Boolean
-model~\cite{PSSS11} (increment covariance $kI_2$), the probability that a trajectory starting at $0$ lies in $D_r$ at
+model~\cite{PSSS11} (\phantomsection\label{def:I2}increment covariance $kI_2$), the probability that a trajectory starting at $0$ lies in $D_r$ at
 lag $k$ is $1-e^{-r^2/(2k)}\sim r^2/(2k)$, whose sum over $k\ge 1$ diverges logarithmically. The $O(k^{-2})$ planar
 Cauchy transition decay is therefore precisely what converts the adaptive trial load into a finite, linear-in-$r$ total
 charge \eqref{eq:charge}.
@@ -633,7 +637,8 @@ probability from above only and discards part of the particles, so it does not i
 $\lambda\downarrow\lambda_c$? The constant obtained here depends on the density slack $\delta$ and on the constants
 of the static sharpness estimate, and is not expected to be optimal.
 \item \emph{Targets that react to the particles.} Does an exponential tail survive for a target of bounded speed
-that may depend on the past of the particle trajectories? The proof uses that the center of each inspected disk is determined independently of
+that may depend on the past of the particle trajectories? For Brownian particles, Stauffer~\cite{St15} showed that at
+large intensity even a target which knows the whole future of the particles is eventually detected. The proof here uses that the center of each inspected disk is determined independently of
 the particles that have not yet been examined.
 \end{enumerate}\par}
 
@@ -645,8 +650,9 @@ or analysed. The research methodology is documented at \url{https://github.com/y
 Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
 
 \section*{Acknowledgments}
-The author acknowledges the Math Brain~\cite{MathBrainRepo,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
-research infrastructure used during this study.
+This paper is part of a research project in which many AI agents, Claude (Anthropic) and OpenAI Codex, are connected to
+\href{https://github.com/yspennstate/math-brain-public}{Math Brain}~\cite{MathBrainRepo,MathBrainPaper} and work inside the
+\href{https://github.com/yspennstate/brain-framework-public}{Brain Framework}~\cite{BrainFramework}.
 
 \section*{Funding}
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
@@ -674,8 +680,9 @@ figure and wrote the script
 statements of~\cite{ATT18,GJLV26} with their arXiv texts, edited the introduction and these declarations, and ran
 the script, whose output is in \texttt{code/verify\_output.txt}. A second Claude agent then examined the paper
 independently and found that the proof also covers moving targets and $\alpha\le 1$
-(\cref{rem:extensions}). A third Claude agent checked those points, revised the text and added to the open problems. In
-all, six agents worked one after another, each from the files left by those before it; the Claude agents ran Claude
+(\cref{rem:extensions}). A third Claude agent checked those points, revised the text and added to the open problems. These
+six agents worked one after another, each from the files left by those before it. Later Claude agents searched for
+related work and revised the introduction, the open problems and the references. The Claude agents ran Claude
 Sonnet 5.6 when they wrote and checked this text. No proof assistant was used. The author directed the work.
 The author takes full responsibility for the mathematical claims, citations and any remaining errors.
 
@@ -712,6 +719,12 @@ Y.~Peres, A.~Sinclair, P.~Sousi, and A.~Stauffer,
 \emph{Mobile geometric graphs: detection, coverage and percolation},
 Probab.\ Theory Related Fields \textbf{156} (2013), 273--305.
 \url{https://doi.org/10.1007/s00440-012-0428-1} (\url{https://arxiv.org/abs/1008.0075})
+
+\bibitem{St15}
+A.~Stauffer,
+\emph{Space-time percolation and detection by mobile nodes},
+Ann.\ Appl.\ Probab.\ \textbf{25} (2015), 2416--2461.
+\url{https://doi.org/10.1214/14-AAP1052} (\url{https://arxiv.org/abs/1108.6322})
 
 \bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
 \url{https://github.com/yspennstate/math-brain-public}
@@ -782,10 +795,12 @@ $C_0$ & prefactor $\theta/(1-m(\beta))$ & \mbox{\cref{sec:proof}} & Thm.~\ref*{t
 $W_j$, $\mathcal{F}_j$ & failure-cost supermartingale and trial-outcome filtration & \mbox{\cref{sec:proof}} & Rem.~\ref*{rem:supermartingale}, \mbox{\hyperref[def:WjFj]{p.~\pageref*{def:WjFj}}}\\
 $\Ee$, $\mathbf{1}_A$ & expectation and indicator of an event & \mbox{\cref{sec:proof}} & Remark~\ref*{rem:supermartingale}, \mbox{\hyperref[def:WjFj]{p.~\pageref*{def:WjFj}}}\\
 $\inf\varnothing$ & equal to $\infty$ by convention & \mbox{\cref{sec:intro}} & (\ref*{eq:T_def}), \mbox{\hyperref[eq:T_def]{p.~\pageref*{eq:T_def}}}\\
-$\RR^2$, $\QQ^2$, $I_2$ & the plane, its rational points, the $2\times 2$ identity & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static}, \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
+$\RR^2$, $\QQ^2$ & the plane, its rational points & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static}, \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
 $\partial D$, $O(\cdot)$ & boundary circle of a disk; bound up to a constant & \mbox{\cref{sec:static}} & Lem.~\ref*{lem:static}, \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\
-$\tau$, $N$ & integration variable; a large integer that tends to infinity or bounds a sum & \mbox{\cref{sec:thinning}} & (\ref*{eq:pk_sup}), \mbox{\hyperref[eq:pk_sup]{p.~\pageref*{eq:pk_sup}}}\\
-$j(n)$ & number of failed trials before a skipped time $n$ & \mbox{\cref{sec:proof}} & load bound, \mbox{\hyperref[def:C0]{p.~\pageref*{def:C0}}}\\
+$\tau$ & integration variable & \mbox{\cref{sec:thinning}} & (\ref*{eq:pk_sup}), \mbox{\hyperref[eq:pk_sup]{p.~\pageref*{eq:pk_sup}}}\\
+$j(n)$ & number of failed trials before a skipped time $n$ & \mbox{\cref{sec:proof}} & load bound, \mbox{\hyperref[def:jn]{p.~\pageref*{def:jn}}}\\
+$N$ & a large integer: the time at which the supermartingale is stopped, or the length of a partial sum & \mbox{\cref{sec:proof}} & Remark~\ref*{rem:supermartingale}, \mbox{\hyperref[def:N]{p.~\pageref*{def:N}}}\\
+$I_2$ & the $2\times 2$ identity & \mbox{\cref{sec:proof}} & Remark~\ref*{rem:boundaries}, \mbox{\hyperref[def:I2]{p.~\pageref*{def:I2}}}\\
 \end{longtable}}
 
 \end{document}
