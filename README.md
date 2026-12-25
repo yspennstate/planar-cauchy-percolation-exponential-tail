@@ -8,4 +8,4 @@ In the planar dynamic Boolean model whose centers start as a homogeneous Poisson
 
 Paper: [planar-cauchy-percolation-exponential-tail.pdf](planar-cauchy-percolation-exponential-tail.pdf)
 
-DOI: [10.5281/zenodo.25593485](https://doi.org/10.5281/zenodo.25593485)
+DOI: [10.5281/zenodo.25631553](https://doi.org/10.5281/zenodo.25631553)
